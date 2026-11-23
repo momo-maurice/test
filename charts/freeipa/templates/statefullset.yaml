@@ -17,6 +17,11 @@ spec:
     spec:
       hostname: {{ .Values.freeipa.hostname | splitList "." | first }}
       subdomain: {{ .Release.Name }}
+      hostAliases:
+        - ip: "127.0.1.1"
+          hostnames:
+            - {{ .Values.freeipa.hostname | quote }}
+            - {{ .Values.freeipa.hostname | splitList "." | first | quote }}
       # hostUsers: false
       securityContext:
         fsGroup: 0

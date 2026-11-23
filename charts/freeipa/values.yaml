@@ -13,6 +13,7 @@ freeipa:
   installOpts:
     - "--unattended"
     - "--realm=ORANGEMEN.NL"
+    - "--hostname=://orangemen.nl"
     - "--domain=orangemen.nl"
     - "--no-ntp"
 
