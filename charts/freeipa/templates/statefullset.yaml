@@ -16,7 +16,7 @@ spec:
         app: {{ .Release.Name }}
     spec:
       hostname: {{ .Values.freeipa.hostname | splitList "." | first }}
-      subdomain: {{ .Release.Name }}
+      subdomain: orangemen
       hostAliases:
         - ip: "127.0.1.1"
           hostnames:
