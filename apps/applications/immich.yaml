@@ -86,7 +86,7 @@ spec:
       helm:
         releaseName: immich
         valueFiles:
-          - $values/releases/immich/values.yaml
+          - $values/apps/releases/immich/values.yaml
     - repoURL: https://github.com/momo-maurice/test.git
       targetRevision: main
       path: apps/immich
