@@ -18,11 +18,12 @@ immich:
 
 valkey:
   enabled: true
-service:
-  server:
-    type: LoadBalancer
-    # Optional: pin a specific IP from your MetalLB / Cilium / kube-vip pool
-    loadBalancerIP: 192.168.7.240
-    # Optional: if using MetalLB with a named pool instead of loadBalancerIP:
-    # annotations:
-    #   metallb.universe.tf/address-pool: default-pool
+server:
+  service:
+    main:
+      type: LoadBalancer
+      # Optional: pin a specific IP from your MetalLB / Cilium / kube-vip pool
+      loadBalancerIP: 192.168.7.240
+      # Optional: if using MetalLB with a named pool instead of loadBalancerIP:
+      # annotations:
+      #   metallb.universe.tf/address-pool: default-pool
