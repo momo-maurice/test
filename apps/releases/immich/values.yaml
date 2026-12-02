@@ -19,7 +19,7 @@ immich:
 valkey:
   enabled: true
 service:
-  main:
+  server:
     type: LoadBalancer
     # Optional: pin a specific IP from your MetalLB / Cilium / kube-vip pool
     loadBalancerIP: 192.168.7.240
