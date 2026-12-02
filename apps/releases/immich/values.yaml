@@ -3,21 +3,18 @@ controllers:
     containers:
       main:
         image:
-          tag: v1.132.3 # Set your target Immich release tag
+          tag: v1.132.3
+        env:
+          DB_HOSTNAME: immich-postgres
+          DB_USERNAME: postgres
+          DB_PASSWORD: change-me-strong-password
+          DB_DATABASE_NAME: immich
+          REDIS_HOSTNAME: immich-valkey
 
 immich:
   persistence:
     library:
       existingClaim: immich-library
 
-# Enables the bundled Valkey (Redis) subchart
 valkey:
   enabled: true
-
-# Shared environment variables for Immich server & microservices
-env:
-  DB_HOSTNAME: immich-postgres
-  DB_USERNAME: postgres
-  DB_PASSWORD: change-me-strong-password
-  DB_DATABASE_NAME: immich
-  REDIS_HOSTNAME: "{{ .Release.Name }}-valkey"
