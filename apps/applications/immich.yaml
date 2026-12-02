@@ -89,9 +89,6 @@ spec:
           - $values/apps/releases/immich/values.yaml
     - repoURL: https://github.com/momo-maurice/test.git
       targetRevision: main
-      path: apps/immich
-      directory:
-        exclude: "values.yaml"
       ref: values
   destination:
     server: https://kubernetes.default.svc
