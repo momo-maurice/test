@@ -82,7 +82,7 @@ spec:
   sources:
     - repoURL: ghcr.io/immich-app/immich-charts
       chart: immich
-      targetRevision: 0.9.3 # Check latest chart version on GitHub/ArtifactHub
+      targetRevision: 0.13.3 # Check latest chart version on GitHub/ArtifactHub
       helm:
         releaseName: immich
         valueFiles:

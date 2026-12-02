@@ -3,7 +3,7 @@ controllers:
     containers:
       main:
         image:
-          tag: v1.132.3
+          tag: v3.4.2
         env:
           DB_HOSTNAME: immich-postgres
           DB_USERNAME: postgres
