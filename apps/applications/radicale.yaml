@@ -12,8 +12,8 @@ spec:
       helm:
         releaseName: radicale
         valueFiles:
-          - 
-    - repoURL: https:/- $values/apps/releases/radicale/values.yaml/github.com
+          - $values/apps/releases/radicale/values.yaml
+    - repoURL: https://github.com/momo-maurice/test.git
       targetRevision: main
       ref: values
   destination:
