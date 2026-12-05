@@ -16,7 +16,7 @@ controllers:
           repository: tomsquest/docker-radicale
           tag: 3.3.1.0
         env:
-          TAKE_FILE_OWNERSHIP: "false"
+          TAKE_FILE_OWNERSHIP: "true"
           SSL_CERT_FILE: /etc/ssl/certs/freeipa-ca.crt
           PYTHONPATH: /pip-packages
           RADICALE_AUTH_LDAP_SECRET:
