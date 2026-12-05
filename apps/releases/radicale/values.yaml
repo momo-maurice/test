@@ -1,14 +1,27 @@
 controllers:
   radicale:
     strategy: Recreate
+    initContainers:
+      install-ldap3:
+        image:
+          repository: tomsquest/docker-radicale
+          tag: 3.3.1.0
+        command:
+          - /bin/sh
+          - -c
+          - pip install --target=/pip-packages ldap3
+        volumeMounts:
+          - name: pip-packages
+            mountPath: /pip-packages
     containers:
       app:
         image:
           repository: tomsquest/docker-radicale
-          tag: 3.3.1.0 # Pinned tag (or use latest)
+          tag: 3.3.1.0
         env:
           TAKE_FILE_OWNERSHIP: "false"
           SSL_CERT_FILE: /etc/ssl/certs/freeipa-ca.crt
+          PYTHONPATH: /pip-packages
           RADICALE_AUTH_LDAP_SECRET:
             valueFrom:
               secretKeyRef:
@@ -86,3 +99,8 @@ persistence:
       - path: /etc/ssl/certs/freeipa-ca.crt
         subPath: ca.crt
         readOnly: true
+
+  pip-packages:
+    type: emptyDir
+    globalMounts:
+      - path: /pip-packages
