@@ -30,11 +30,9 @@ service:
 ingress:
   app:
     enabled: true
-    className: nginx # Adjust to traefik / cilium / etc. if needed
-    annotations:
-      cert-manager.io/cluster-issuer: letsencrypt-prod
+    className: traefik # Future-proof for RKE2 v1.36+ / v1.37
     hosts:
-      - host: https://radicale.orangemen.nl
+      - host: radicale.orangemen.nl
         paths:
           - path: /
             pathType: Prefix
@@ -44,7 +42,7 @@ ingress:
     tls:
       - secretName: radicale-tls
         hosts:
-          - https://example.com
+          - radicale.orangemen.nl
 
 configMaps:
   config:
