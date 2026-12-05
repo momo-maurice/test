@@ -10,9 +10,6 @@ controllers:
           - /bin/sh
           - -c
           - pip install --target=/pip-packages ldap3
-        volumeMounts:
-          - name: pip-packages
-            mountPath: /pip-packages
     containers:
       app:
         image:
