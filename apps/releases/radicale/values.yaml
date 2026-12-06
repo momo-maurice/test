@@ -63,7 +63,7 @@ configMaps:
 
         [auth]
         type = ldap
-        ldap_uri = ldap://ipa.orangemen.nl
+        ldap_uri = ldaps://ipa.orangemen.nl
         ldap_base = cn=users,cn=accounts,dc=orangemen,dc=nl
         ldap_reader_dn = uid=radicale-bind,cn=sysaccounts,cn=etc,dc=orangemen,dc=nl
         ldap_filter = (&(objectClass=person)(uid={0})(memberOf=cn=your-existing-group,cn=groups,cn=accounts,dc=orangemen,dc=nl))
