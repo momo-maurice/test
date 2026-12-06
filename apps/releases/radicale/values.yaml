@@ -104,4 +104,4 @@ persistence:
     globalMounts:
       - path: /config/ldap-secret
         subPath: ldap-secret
-        readOnly: tru
+        readOnly: true
