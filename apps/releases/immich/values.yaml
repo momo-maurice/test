@@ -15,6 +15,14 @@ immich:
   persistence:
     library:
       existingClaim: immich-library
+    external-videos:
+      enabled: true
+      type: nfs
+      server: 192.168.7.22
+      path: /volume1/photos
+      globalMounts:
+        - path: /mnt/external-photos
+          readOnly: true
 
 valkey:
   enabled: true
