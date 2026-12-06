@@ -19,11 +19,6 @@ controllers:
           TAKE_FILE_OWNERSHIP: "true"
           SSL_CERT_FILE: /etc/ssl/certs/freeipa-ca.crt
           PYTHONPATH: /pip-packages
-          RADICALE_AUTH_LDAP_SECRET:
-            valueFrom:
-              secretKeyRef:
-                name: radicale-ldap-secret
-                key: ldap-secret
         probes:
           liveness:
             enabled: true
@@ -66,6 +61,7 @@ configMaps:
         ldap_uri = ldaps://ipa.orangemen.nl
         ldap_base = cn=users,cn=accounts,dc=orangemen,dc=nl
         ldap_reader_dn = uid=radicale-bind,cn=sysaccounts,cn=etc,dc=orangemen,dc=nl
+        ldap_secret_file = /config/ldap-secret
         ldap_filter = (&(objectClass=person)(uid={0})(memberOf=cn=your-existing-group,cn=groups,cn=accounts,dc=orangemen,dc=nl))
         ldap_load_groups = False
 
@@ -101,3 +97,11 @@ persistence:
     type: emptyDir
     globalMounts:
       - path: /pip-packages
+
+  ldap-secret:
+    type: secret
+    name: radicale-ldap-secret
+    globalMounts:
+      - path: /config/ldap-secret
+        subPath: ldap-secret
+        readOnly: tru
