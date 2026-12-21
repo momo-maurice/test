@@ -6,19 +6,18 @@ metadata:
 spec:
   project: default
   sources:
-    # Source 1: Official Traefik Helm Chart
-    - repoURL:  https://traefik.github.io/charts
-      chart: traefik
-      targetRevision: 43.3.1
-      helm:
-        releaseName: traefik
-        valueFiles:
-          - $values/apps/values/traefik.yaml
+  - repoURL: ghcr.io/traefik/helm
+    chart: traefik
+    targetRevision: 43.3.1
+    helm:
+      releaseName: traefik
+      valueFiles:
+        - $values/apps/values/traefik.yaml
 
-    # Source 2: Your Git Repo containing values.yaml
-    - repoURL: https://github.com/momo-maurice/test.git
-      targetRevision: main
-      ref: values
+  # Source 2: Your Git Repo containing values.yaml
+  - repoURL: https://github.com/momo-maurice/test.git
+    targetRevision: main
+    ref: values
 
   destination:
     server: https://kubernetes.default.svc
