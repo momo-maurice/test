@@ -70,10 +70,8 @@ configMaps:
 
 persistence:
   data:
-    type: persistentVolumeClaim
-    storageClass: synology-csi-nfs-retain
-    accessMode: ReadWriteOnce
-    size: 1Gi
+    type: exsistingClaim
+    name: radicale-pvc
     globalMounts:
       - path: /data
 

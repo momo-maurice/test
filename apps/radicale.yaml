@@ -1,5 +1,19 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: radicale-pvc
+  namespace: radicale
+spec:
+  storageClassName: synology-csi-nfs-retain
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+---
 metadata:
   name: radicale
   namespace: argocd
