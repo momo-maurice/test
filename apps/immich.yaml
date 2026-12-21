@@ -4,11 +4,13 @@ metadata:
   name: immich-library
   namespace: immich
 spec:
+  storageClassName: synology-csi-nfs-retain
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 100Gi # Adjust to your photo library size
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -16,11 +18,13 @@ metadata:
   name: immich-postgres-pvc
   namespace: immich
 spec:
+  storageClassName: synology-csi-iscsi-retain
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
       storage: 10Gi
+
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -40,7 +44,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
           env:
             - name: POSTGRES_USER
               value: postgres
@@ -48,17 +52,21 @@ spec:
               value: change-me-strong-password
             - name: POSTGRES_DB
               value: immich
-            - name: PGDATA
-              value: /var/lib/postgresql/data/pgdata
+            - name: POSTGRES_INITDB_ARGS
+              value: "--data-checksums"
+            # Uncomment if your PVC is backed by spinning HDDs instead of SSDs:
+            # - name: DB_STORAGE_TYPE
+            #   value: "HDD"
           ports:
             - containerPort: 5432
           volumeMounts:
             - name: pgdata
-              mountPath: /var/lib/postgresql/data
+              mountPath: /var/lib/postgresql
       volumes:
         - name: pgdata
           persistentVolumeClaim:
             claimName: immich-postgres-pvc
+
 ---
 apiVersion: v1
 kind: Service

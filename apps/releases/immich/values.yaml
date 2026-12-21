@@ -3,7 +3,7 @@ controllers:
     containers:
       main:
         image:
-          tag: v3.4.2
+          tag: v4.0.0
         env:
           DB_HOSTNAME: immich-postgres
           DB_USERNAME: postgres
@@ -36,3 +36,8 @@ server:
       globalMounts:
         - path: /mnt/external-videos
           readOnly: true
+    cache:
+      enabled: true
+      type: emptyDir # Or switch to a fast SSD PVC via existingClaim
+      globalMounts:
+        - path: /cache
