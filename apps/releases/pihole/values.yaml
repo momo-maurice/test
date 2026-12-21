@@ -41,3 +41,5 @@ serviceWeb:
 persistence:
   enabled: true
   size: 2Gi
+  storageClass: synology-csi-nfs-retain
+
