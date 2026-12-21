@@ -2,19 +2,31 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: esphome
+  namespace: argocd
 spec:
-  destination:
-    namespace: esphome
-    server: https://kubernetes.default.svc
-  source:
-    path: ''
-    repoURL: https://charts.jeffresc.dev
-    targetRevision: 0.1.10
-    chart: esphome
-  sources: []
   project: default
+  sources:
+    # Source 1: OCI Helm Chart
+    - repoURL: ghcr.io/bjw-s-labs/helm
+      chart: app-template
+      targetRevision: 5.4.0
+      helm:
+        valueFiles:
+          - $values/apps/values/esphome.yaml
+
+    # Source 2: Your Git Repo containing values.yaml
+    - repoURL: https://github.com/momo_maurice/test.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: esphome
+
   syncPolicy:
     automated:
-      prune: false
-      selfHeal: false
-      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

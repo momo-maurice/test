@@ -1,0 +1,38 @@
+controllers:
+  esphome:
+    containers:
+      app:
+        image:
+          repository: ghcr.io/esphome/esphome
+          tag: 2026.12.2
+        env:
+          TZ: Europe/Amsterdam
+          ESPHOME_DASHBOARD_USE_PING: "true"
+
+service:
+  app:
+    controller: esphome
+    ports:
+      http:
+        port: 6052
+
+persistence:
+  config:
+    type: persistentVolumeClaim
+    accessMode: ReadWriteMany
+    size: 5Gi
+     storageClass: synology-csi-nfs-retain
+    globalMounts:
+      - path: /config
+
+ingress:
+  app:
+    enabled: false
+    # className: traefik
+    # hosts:
+    #   - host: example.com
+    #     paths:
+    #       - path: /
+    #         service:
+    #           identifier: app
+    #           port: http
