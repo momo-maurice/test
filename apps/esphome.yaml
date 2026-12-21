@@ -15,7 +15,7 @@ spec:
           - $values/apps/values/esphome.yaml
 
     # Source 2: Your Git Repo containing values.yaml
-    - repoURL: https://github.com/momo_maurice/test.git
+    - repoURL: https://github.com/momo-maurice/test.git
       targetRevision: main
       ref: values
 
