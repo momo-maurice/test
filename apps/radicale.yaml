@@ -15,6 +15,7 @@ spec:
       storage: 1Gi
 ---
 apiVersion: argoproj.io/v1alpha1
+kind: Application
 metadata:
   name: radicale
   namespace: argocd
