@@ -9,7 +9,7 @@ spec:
     # Source 1: The HelmForge OCI chart
     - repoURL: ghcr.io/helmforgedev/helm
       chart: pihole
-      targetRevision: 2.2.0 # Check HelmForge docs/ArtifactHub for exact latest version
+      targetRevision: 2.2.4 # Check HelmForge docs/ArtifactHub for exact latest version
       helm:
         releaseName: pihole
         valueFiles:
