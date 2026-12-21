@@ -7,9 +7,9 @@ spec:
   project: default
   sources:
     # Source 1: Official Traefik Helm Chart
-    - repoURL: https://github.io
+    - repoURL:  https://traefik.github.io/charts
       chart: traefik
-      targetRevision: 39.0.2
+      targetRevision: 43.3.1
       helm:
         releaseName: traefik
         valueFiles:
