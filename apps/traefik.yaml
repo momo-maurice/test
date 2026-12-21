@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # Source 1: Official Traefik Helm Chart
+    - repoURL: https://github.io
+      chart: traefik
+      targetRevision: 39.0.2
+      helm:
+        releaseName: traefik
+        valueFiles:
+          - $values/apps/values/traefik.yaml
+
+    # Source 2: Your Git Repo containing values.yaml
+    - repoURL: https://github.com/momo-maurice/test.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://default.svc
+    namespace: traefik
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
