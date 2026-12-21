@@ -14,11 +14,11 @@ controllers:
 immich:
   persistence:
     library:
-      existingClaim: immich-library
+      enabled: true
       type: persistentVolumeClaim
-      storageClass: synology-csi-nfs-retain
-      accessMode: ReadWriteMany
-      size: 100Gi
+      storageClass: synology-csi-nfs-retain # Your desired StorageClass
+      accessMode: ReadWriteMany # Or ReadWriteOnce
+      size: 500Gi
 
 valkey:
   enabled: true
