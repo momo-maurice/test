@@ -39,7 +39,6 @@ serviceWeb:
   type: ClusterIP
 
 persistence:
-  enabled: true
-  size: 2Gi
-  storageClass: synology-csi-nfs-retain
-
+  data:
+    type: persistentVolumeClaim
+    existingClaim: pihole
