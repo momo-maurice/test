@@ -1,3 +1,17 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: esphome-config
+  namespace: esphome
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: synology-csi-nfs-retain
+  resources:
+    requests:
+      storage: 5Gi
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

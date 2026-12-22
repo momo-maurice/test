@@ -19,9 +19,7 @@ service:
 persistence:
   config:
     type: persistentVolumeClaim
-    accessMode: ReadWriteMany
-    size: 5Gi
-     storageClass: synology-csi-nfs-retain
+    existingClaim: esphome-config
     globalMounts:
       - path: /config
 
