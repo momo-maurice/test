@@ -1,17 +1,4 @@
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: esphome-config
-  namespace: esphome
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: synology-csi-nfs-retain
-  resources:
-    requests:
-      storage: 5Gi
----
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -36,11 +23,15 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: esphome
-
+  ignoreDifferences:
+    - group: ""
+      kind: PersistentVolumeClaim
+      jsonPointers:
+        - /spec/volumeName
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-
+      - RespectIgnoreDifferences=true
