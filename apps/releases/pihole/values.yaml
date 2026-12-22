@@ -39,6 +39,5 @@ serviceWeb:
   type: ClusterIP
 
 persistence:
-  data:
-    type: persistentVolumeClaim
-    existingClaim: pihole
+  enabled: true
+  existingClaim: pihole
