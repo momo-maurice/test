@@ -13,7 +13,7 @@ spec:
     path: config/crd/standard
   destination:
     server: https://kubernetes.default.svc
-    namespace: kube-system
+    namespace: traefik
   syncPolicy:
     automated:
       prune: false
