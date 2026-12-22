@@ -38,7 +38,3 @@ service:
     loadBalancerIP: 192.168.7.238
     # Optional: Preserve real client source IPs (recommended for MetalLB/kube-vip)
     externalTrafficPolicy: Local
-
-crds:
-  enabled: true
-  installCRDs: true
