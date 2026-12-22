@@ -70,8 +70,8 @@ configMaps:
 
 persistence:
   data:
-    type: exsistingClaim
-    name: radicale-pvc
+    type: persistentVolumeClaim
+    existingClaim: radicale-pvc
     globalMounts:
       - path: /data
 
