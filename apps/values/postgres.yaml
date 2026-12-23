@@ -19,6 +19,10 @@ cluster:
       wal_buffers: "16MB"
       checkpoint_completion_target: "0.9"
 
+  securityContext:
+    fsGroup: 26
+    fsGroupChangePolicy: Always
+
   # 1. Create isolated users (create Secrets 'ha-db-secret' and 'immich-db-secret' with key 'password')
   roles:
     - name: hass
