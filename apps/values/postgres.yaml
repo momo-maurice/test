@@ -22,7 +22,15 @@ cluster:
   securityContext:
     fsGroup: 26
     fsGroupChangePolicy: Always
-
+  # Explicitly align container UID/GID with podSecurityContext fsGroup [1.2.2, 1.2.3]
+  postgresUID: 26
+  postgresGID: 26
+  podSecurityContext:
+    runAsUser: 26
+    runAsGroup: 26
+    fsGroup: 26
+    fsGroupChangePolicy: Always
+    
   # 1. Create isolated users (create Secrets 'ha-db-secret' and 'immich-db-secret' with key 'password')
   roles:
     - name: hass

@@ -88,6 +88,10 @@ storageClasses:
     #volumeBindingMode: Immediate
   iscsi-retain:
     reclaimPolicy: Retain
+    allowVolumeExpansion: true
+    parameters:
+      fsType: ext4
+      protocol: iscsi
   nfs-delete:
     mountOptions:
       - vers=4.1
