@@ -1,0 +1,51 @@
+type: postgresql
+mode: standalone
+
+cluster:
+  instances: 1
+  # VectorChord image supports both standard Postgres (Home Assistant) and vector search (Immich)
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17-0.3.0
+
+  storage:
+    size: 30Gi # Increased to hold both HA history and Immich photo metadata/embeddings
+    storageClass: synology-csi-iscsi-retain # Replace with your exact Synology iSCSI StorageClass name
+
+  postgresql:
+    shared_preload_libraries:
+      - "vchord.so"
+    parameters:
+      shared_buffers: "512MB"
+      max_connections: "150"
+      wal_buffers: "16MB"
+      checkpoint_completion_target: "0.9"
+
+  # 1. Create isolated users (create Secrets 'ha-db-secret' and 'immich-db-secret' with key 'password')
+  roles:
+    - name: hass
+      ensure: present
+      login: true
+      passwordSecret:
+        name: ha-db-secret
+    - name: immich
+      ensure: present
+      login: true
+      # Immich works smoothly without superuser when extensions are pre-installed below
+      superuser: false
+      passwordSecret:
+        name: immich-db-secret
+
+# 2. Declaratively create both databases and Immich's required extensions
+databases:
+  - name: hass
+    owner: hass
+    ensure: present
+  - name: immich
+    owner: immich
+    ensure: present
+    extensions:
+      - name: vchord
+        ensure: present
+      - name: earthdistance
+        ensure: present
+      - name: cube
+        ensure: present

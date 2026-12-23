@@ -1,0 +1,41 @@
+# Use Deployment to cleanly bind an existing PVC via existingClaim
+controller:
+  type: Deployment
+
+# Share host network for mDNS, Matter, HomeKit, and SSDP discovery
+hostNetwork: true
+dnsPolicy: ClusterFirstWithHostNet
+
+# Dedicated LoadBalancer IP on port 8123 as HTTP fallback & internal ClusterIP for Traefik
+service:
+  type: LoadBalancer
+  port: 8123
+  # Optional: Pin a specific IP if using MetalLB or Cilium LB-IPAM
+  loadBalancerIP: 192.168.7.231
+
+# Traefik Ingress + cert-manager automatic TLS certificate
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    cert-manager.io/cluster-issuer: "opnsense-ca-issuer" # Replace with your ClusterIssuer name
+  hosts:
+    - host: hass.orangemen.nl
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: homeassistant-tls # cert-manager automatically creates this Secret
+      hosts:
+        - hass.orangemen.nl
+
+# Mount your existing PVC cleanly
+persistence:
+  enabled: true
+  existingClaim: "hass-config-pvc"
+
+# Explicitly disabled so the chart never modifies your existing configuration.yaml
+configuration:
+  enabled: false

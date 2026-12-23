@@ -1,0 +1,45 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: home-assistant-config
+  namespace: hass
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: synology-csi-iscsi-retain
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: home-assistant
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # Source 1: Official OCI Helm Chart
+    - repoURL: ghcr.io/pajikos/charts
+      chart: home-assistant
+      targetRevision: 0.3.97 # Check ArtifactHub/GitHub for latest version
+      helm:
+        valueFiles:
+          - $values/apps/releases/hass.yaml 
+
+    # Source 2: Your GitOps Repository
+    - repoURL: https://github.com/momo-maurice/test.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hass
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
