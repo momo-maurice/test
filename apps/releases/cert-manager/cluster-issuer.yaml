@@ -1,0 +1,8 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: opnsense-ca-issuer
+spec:
+  ca:
+    # Matches the secret you already created in the cert-manager namespace
+    secretName: opnsense-ca-secret
