@@ -67,3 +67,9 @@ persistence:
     sizeLimit: 1Gi
     globalMounts:
       - path: /tmp/cache
+  shm:
+    type: emptyDir
+    medium: Memory
+    sizeLimit: 1Gi # Adjust based on camera count/resolution (e.g., 512Mi - 2Gi)
+    globalMounts:
+      - path: /dev/shm
