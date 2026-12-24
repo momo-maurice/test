@@ -5,6 +5,14 @@ metadata:
   namespace: argocd
 spec:
   project: default
+  ignoreDifferences:
+    - group: postgresql.cnpg.io
+      kind: Cluster
+      jqPathExpressions:
+        - .spec.managed.roles[]?.connectionLimit
+        - .spec.managed.roles[]?.inherit
+        - .spec.replicationSlots
+        - .metadata.annotations
   sources:
     # Source 1: Official CloudNativePG Cluster Helm Chart
     - repoURL: https://cloudnative-pg.github.io/charts
