@@ -34,8 +34,8 @@ ingress:
   app:
     className: traefik
     annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: websecure [1.2.1]
-      traefik.ingress.kubernetes.io/router.tls: "true" [1.2.1]
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      traefik.ingress.kubernetes.io/router.tls: "true"
       # Uncomment below if you use cert-manager to issue certificates:
       # cert-manager.io/cluster-issuer: letsencrypt-prod
     hosts:
