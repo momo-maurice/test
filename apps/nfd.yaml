@@ -8,9 +8,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: registry.k8s.io/nfd/charts [1.2.1]
-    chart: node-feature-discovery [1.2.1]
-    targetRevision: 0.20.1 [1.2.1]
+    repoURL: registry.k8s.io/nfd/charts
+    chart: node-feature-discovery
+    targetRevision: 0.20.1
     helm:
       releaseName: nfd
   destination:
