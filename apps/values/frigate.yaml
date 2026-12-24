@@ -11,12 +11,13 @@ controllers:
         resources:
           requests:
             cpu: 500m
-            memory: 2Gi
+            memory: 1536Mi
             gpu.intel.com/i915: 1
           limits:
             cpu: 2
-            memory: 4Gi
+            memory: 3Gi
             gpu.intel.com/i915: 1
+
 # Normally not needed, but required for Intel QuickSync / hardware acceleration on some systems
 #        securityContext:
 #          privileged: true # Required for Intel QuickSync / hardware acceleration
@@ -64,12 +65,12 @@ persistence:
   cache:
     type: emptyDir
     medium: Memory
-    sizeLimit: 1Gi
+    sizeLimit: 256Mi
     globalMounts:
       - path: /tmp/cache
   shm:
     type: emptyDir
     medium: Memory
-    sizeLimit: 1Gi # Adjust based on camera count/resolution (e.g., 512Mi - 2Gi)
+    sizeLimit: 512Mi
     globalMounts:
       - path: /dev/shm
