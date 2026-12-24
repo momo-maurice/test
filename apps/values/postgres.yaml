@@ -3,21 +3,28 @@ mode: standalone
 
 cluster:
   instances: 1
-  # VectorChord image supports both standard Postgres (Home Assistant) and vector search (Immich)
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.11-1.1.1
 
-  storage:
-    size: 30Gi # Increased to hold both HA history and Immich photo metadata/embeddings
-    storageClass: synology-csi-iscsi-retain # Replace with your exact Synology iSCSI StorageClass name
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 4Gi
 
   postgresql:
     shared_preload_libraries:
       - "vchord.so"
     parameters:
       shared_buffers: "512MB"
+      maintenance_work_mem: "256MB"
       max_connections: "150"
       wal_buffers: "16MB"
       checkpoint_completion_target: "0.9"
+
+  storage:
+    size: 30Gi # Increased to hold both HA history and Immich photo metadata/embeddings
+    storageClass: synology-csi-iscsi-retain # Replace with your exact Synology iSCSI StorageClass name
 
   securityContext:
     fsGroup: 26
