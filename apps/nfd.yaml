@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: node-feature-discovery
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2" # Deploy before Intel operator
+spec:
+  project: default
+  source:
+    repoURL: registry.k8s.io/nfd/charts [1.2.1]
+    chart: node-feature-discovery [1.2.1]
+    targetRevision: 0.20.1 [1.2.1]
+    helm:
+      releaseName: nfd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: node-feature-discovery
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

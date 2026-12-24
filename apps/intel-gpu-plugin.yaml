@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: intel-device-plugins-gpu
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://intel.github.io/helm-charts/ [1.3.9]
+    chart: intel-device-plugins-gpu [1.3.9]
+    targetRevision: 0.37.3 [1.3.9]
+    helm:
+      releaseName: intel-gpu-plugin
+      valuesObject:
+        # Optional: Allows sharing 1 iGPU across multiple pods (e.g., Frigate + Jellyfin/Plex)
+        sharedDevNum: 3 
+        nodeFeatureRule: true # Automatically creates NFD rules to label Intel GPU nodes
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: intel-device-plugins
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
