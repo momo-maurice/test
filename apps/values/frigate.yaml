@@ -50,6 +50,7 @@ ingress:
     tls:
       - hosts:
           - frigate.orangemen.nl # Replace with your domain
+        secretName: frigate-tls
 
 persistence:
   config:
