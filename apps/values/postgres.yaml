@@ -26,9 +26,6 @@ cluster:
     size: 30Gi # Increased to hold both HA history and Immich photo metadata/embeddings
     storageClass: synology-csi-iscsi-retain # Replace with your exact Synology iSCSI StorageClass name
 
-  securityContext:
-    fsGroup: 26
-    fsGroupChangePolicy: Always
   # Explicitly align container UID/GID with podSecurityContext fsGroup [1.2.2, 1.2.3]
   postgresUID: 26
   postgresGID: 26
