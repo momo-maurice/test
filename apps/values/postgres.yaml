@@ -30,7 +30,7 @@ cluster:
     runAsGroup: 26
     fsGroup: 26
     fsGroupChangePolicy: Always
-    
+
   # 1. Create isolated users (create Secrets 'ha-db-secret' and 'immich-db-secret' with key 'password')
   roles:
     - name: hass
@@ -55,6 +55,8 @@ databases:
     owner: immich
     ensure: present
     extensions:
+      - name: vector
+        ensure: present
       - name: vchord
         ensure: present
       - name: earthdistance
