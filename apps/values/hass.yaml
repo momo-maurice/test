@@ -30,7 +30,8 @@ ingress:
     - secretName: homeassistant-tls # cert-manager automatically creates this Secret
       hosts:
         - hass.orangemen.nl
-
+      secretName: homeassistant-tls
+      
 # Mount your existing PVC cleanly
 persistence:
   enabled: true
