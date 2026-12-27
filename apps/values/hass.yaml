@@ -9,6 +9,7 @@ dnsPolicy: ClusterFirstWithHostNet
 # Dedicated LoadBalancer IP on port 8123 as HTTP fallback & internal ClusterIP for Traefik
 service:
   type: LoadBalancer
+  port: 8123
   annotations:
     lbipam.cilium.io/ips: "192.168.7.106" # Replace with your desired IP in 192.168.1.96/27
 
