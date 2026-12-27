@@ -1,0 +1,56 @@
+controllers:
+  main:
+    strategy: Recreate
+    containers:
+      main:
+        image:
+          repository: zwavejs/zwave-js-ui
+          tag: latest # Recommend pinning to a specific release tag (e.g., 9.x.x)
+        env:
+          TZ: Europe/Amsterdam
+          TRUST_PROXY: "true"
+        securityContext:
+          privileged: true # Required for direct USB pass-through
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 8091
+      websocket:
+        port: 3000
+
+ingress:
+  main:
+    enabled: true
+    className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      traefik.ingress.kubernetes.io/router.tls: "true"
+      cert-manager.io/cluster-issuer: opnsense-ca-issuer
+    hosts:
+      - host: zwave.orangemen.nl
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: main
+              port: http
+    tls:
+      - secretName: zwave-js-ui-tls
+        hosts:
+          - zwave.orangemen.nl # Must match the host above
+
+persistence:
+  config:
+    type: persistentVolumeClaim
+    existingClaim: zwave-js-ui-pvc
+    globalMounts:
+      - path: /usr/src/app/store
+
+  usb:
+    type: hostPath
+    hostPath: /dev/serial/by-id/usb-0658_0200-if00 # Replace with your actual USB device ID
+    globalMounts:
+      - path: /dev/zwave
