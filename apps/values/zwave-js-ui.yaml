@@ -1,6 +1,11 @@
 controllers:
   main:
     strategy: Recreate
+    pod:
+      nodeSelector:
+        zwave: "true"
+    containers:
+
     containers:
       main:
         image:
