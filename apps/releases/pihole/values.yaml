@@ -32,7 +32,7 @@ gravity:
 serviceDns:
   type: LoadBalancer
   # Optional: uncomment to pin a static IP via MetalLB/Cilium
-  # loadBalancerIP: "192.168.1.53"
+  loadBalancerIP: "192.168.7.101"
   externalTrafficPolicy: Local
 
 serviceWeb:

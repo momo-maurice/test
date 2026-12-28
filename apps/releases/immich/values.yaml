@@ -36,14 +36,28 @@ server:
     initialDelaySeconds: 90
     periodSeconds: 10
     failureThreshold: 3
-  service:
+  ingress:
     main:
-      type: LoadBalancer
-      # Optional: pin a specific IP from your MetalLB / Cilium / kube-vip pool
-      loadBalancerIP: 192.168.7.240
-      # Optional: if using MetalLB with a named pool instead of loadBalancerIP:
-      # annotations:
-      #   metallb.universe.tf/address-pool: default-pool
+      enabled: true
+      className: traefik
+      annotations:
+        # Route traffic through Traefik's HTTPS entrypoint
+        traefik.ingress.kubernetes.io/router.entrypoints: websecure
+        traefik.ingress.kubernetes.io/router.tls: "true"
+        # Optional: Uncomment if using cert-manager to automatically issue certificates
+        cert-manager.io/cluster-issuer: opnsense-ca-issuer
+      hosts:
+        - host: immich.orangemen.nl
+          paths:
+            - path: /
+              pathType: Prefix
+              service:
+                identifier: main
+                port: http
+      tls:
+        - secretName: immich-tls-secret
+          hosts:
+            - immich.orangemen.nl
   persistence:
     external-videos:
       enabled: true
