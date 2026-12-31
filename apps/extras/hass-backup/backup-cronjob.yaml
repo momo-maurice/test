@@ -1,0 +1,76 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ha-full-nfs-backup
+  namespace: hass
+spec:
+  schedule: "0 2 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          # Forces the backup pod onto the exact worker node running Home Assistant (iSCSI RWO)
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: home-assistant
+                topologyKey: "kubernetes.io/hostname"
+          initContainers:
+          # Step 1: Dump the 'hass' database from shared-pg-cluster
+          - name: pg-dump
+            image: postgres:17-alpine
+            env:
+            - name: PGHOST
+              value: "shared-pg-cluster-rw.database.svc.cluster.local"
+            - name: PGUSER
+              value: "hass"
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ha-db-secret
+                  key: password
+            - name: PGDATABASE
+              value: "hass"
+            command:
+            - /bin/sh
+            - -c
+            - |
+              mkdir -p /backups/hassdb
+              DATE=$(date +%Y-%m-%d_%H-%M-%S)
+              pg_dump -Fc -f /backups/hassdb/ha_db_${DATE}.dump
+              find /backups/hassdb -name "*.dump" -mtime +14 -delete
+            volumeMounts:
+            - name: nfs-backups
+              mountPath: /backups
+
+          containers:
+          # Step 2: Archive the Home Assistant /config iSCSI PVC
+          - name: config-backup
+            image: alpine:latest
+            command:
+            - /bin/sh
+            - -c
+            - |
+              mkdir -p /backups/hass
+              DATE=$(date +%Y-%m-%d_%H-%M-%S)
+              tar -czf /backups/hass/ha_config_${DATE}.tar.gz -C /ha-config .
+              find /backups/hass -name "*.tar.gz" -mtime +14 -delete
+            volumeMounts:
+            - name: ha-config
+              mountPath: /ha-config
+              readOnly: true
+            - name: nfs-backups
+              mountPath: /backups
+
+          volumes:
+          - name: ha-config
+            persistentVolumeClaim:
+              claimName: hass-config-pvc
+          - name: nfs-backups
+            persistentVolumeClaim:
+              claimName: synology-backup-pvc

@@ -1,6 +1,0 @@
-apiVersion: v2
-name: freeipa
-description: Rootless FreeIPA deployment for RKE2
-type: application
-version: 0.1.0
-appVersion: "4.12"
