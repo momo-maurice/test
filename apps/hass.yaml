@@ -15,7 +15,7 @@ spec:
           - $values/apps/values/hass.yaml 
 
     # Source 2: Your GitOps Repository (for Helm values)
-    - repoURL: https://github.com/myuser/test.git
+    - repoURL: https://github.com/momo-maurice/test.git
       targetRevision: main
       ref: values
 
