@@ -22,7 +22,7 @@ spec:
     # Source 3: Extra Kubernetes manifests (Backups)
     - repoURL: https://github.com/momo-maurice/test.git
       targetRevision: main
-      path: extras/hass-backup
+      path: apps/extras/hass-backup
 
   destination:
     server: https://kubernetes.default.svc
