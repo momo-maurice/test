@@ -9,7 +9,7 @@ spec:
     - ReadWriteMany
   nfs:
     server: 192.168.7.22 # Replace with your Synology NAS IP
-    path: /volume1/backups
+    path: /volume1/backup
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
