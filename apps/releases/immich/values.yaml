@@ -1,9 +1,10 @@
 controllers:
   main:
+    strategy: Recreate
     containers:
       main:
         image:
-          tag: v4.0.0
+          tag: v4.0.1
         env:
           DB_HOSTNAME: shared-pg-cluster-rw.database.svc.cluster.local
           DB_USERNAME: immich
@@ -15,6 +16,28 @@ controllers:
           DB_DATABASE_NAME: immich
           DB_VECTOR_EXTENSION: vectorchord
           REDIS_HOSTNAME: immich-valkey
+        probes:
+          startup:
+            enabled: true
+            spec:
+              failureThreshold: 60
+              periodSeconds: 10
+              timeoutSeconds: 5
+          liveness:
+            enabled: true
+            spec:
+              initialDelaySeconds: 120
+              periodSeconds: 15
+              timeoutSeconds: 10
+              failureThreshold: 5
+          readiness:
+            enabled: true
+            spec:
+              initialDelaySeconds: 90
+              periodSeconds: 10
+              timeoutSeconds: 10
+              failureThreshold: 5
+
 
 immich:
   persistence:
